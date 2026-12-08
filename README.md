@@ -27,10 +27,10 @@ The rest of this repository is under its own [MIT license](LICENSE).
 | `block_states.json` | From AllayMC: every block state by network ID, with the colour it shows on maps, how biomes tint that, how much light it stops, and its shapes |
 
 **Sources:**
-- CloudburstMC/Data commit [`659ce1e2`](https://github.com/CloudburstMC/Data/tree/659ce1e2eee3a67045693f4fd5515c6ccf571953), the last one for 1.26.50 (protocol `2193`).
+- CloudburstMC/Data commit [`8754b101`](https://github.com/CloudburstMC/Data/tree/8754b101680c9235fbf18e6c6072d5e35c5805ff), the last one for 1.26.60, which 1.26.66 shares (protocol `2225`).
 - BedrockData commit [`bdb44a48`](https://github.com/pmmp/BedrockData/tree/bdb44a48), its newest, for 1.26.30. Items with components name their own tags, and Kore gives newer items the tags of older ones of their family.
-- AllayMC's BedrockData commit [`5d5e8cfe`](https://github.com/AllayMC/BedrockData/tree/5d5e8cfe2cdf404aedcd5f95596da01cc0ccda7f), `1.26.50.5/block_states.json`.
-- minecraft-data commit [`9001b1ea`](https://github.com/PrismarineJS/minecraft-data/tree/9001b1ead1b14b554b88978ff97bcfe7233a2b31), `data/bedrock/1.26.30/blocks.json` and `items.json`, its newest Bedrock block and item data, and `data/bedrock/1.19.1/enchantments.json`, its newest Bedrock enchantments. Kore fills in the blocks added since from older ones of their family, gives items added since a stack of 64, and adds the enchantments added since: Wind Burst, Density, Breach and Lunge.
+- AllayMC's BedrockData commit [`915f9fc8`](https://github.com/AllayMC/BedrockData/tree/915f9fc8185af45955c1f8aa9d30abfe52d99384), `1.26.60.6/block_states.json`.
+- minecraft-data commit [`9001b1ea`](https://github.com/PrismarineJS/minecraft-data/tree/9001b1ead1b14b554b88978ff97bcfe7233a2b31), `data/bedrock/1.26.30/blocks.json` and `items.json`, its newest Bedrock block and item data before its 1.26.60 data renamed the enchantment categories Kore reads, and `data/bedrock/1.19.1/enchantments.json`, its newest Bedrock enchantments. Kore fills in the blocks added since from older ones of their family, gives items added since a stack of 64, and adds the enchantments added since: Wind Burst, Density, Breach and Lunge.
 
 ## Updating
 
