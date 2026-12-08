@@ -27,9 +27,9 @@ The rest of this repository is under its own [MIT license](LICENSE).
 | `block_states.json` | From AllayMC: every block state by network ID, with the colour it shows on maps, how biomes tint that, how much light it stops, and its shapes |
 
 **Sources:**
-- CloudburstMC/Data commit [`8754b101`](https://github.com/CloudburstMC/Data/tree/8754b101680c9235fbf18e6c6072d5e35c5805ff), the last one for 1.26.60, which 1.26.66 shares (protocol `2225`).
+- CloudburstMC/Data commit [`dd2130a5`](https://github.com/CloudburstMC/Data/tree/dd2130a5f71c598cd6ce59e15bf4af29fdfe5be0), for 1.26.70 (protocol `2259`).
 - BedrockData commit [`bdb44a48`](https://github.com/pmmp/BedrockData/tree/bdb44a48), its newest, for 1.26.30. Items with components name their own tags, and Kore gives newer items the tags of older ones of their family.
-- AllayMC's BedrockData commit [`915f9fc8`](https://github.com/AllayMC/BedrockData/tree/915f9fc8185af45955c1f8aa9d30abfe52d99384), `1.26.60.6/block_states.json`.
+- AllayMC's BedrockData commit [`915f9fc8`](https://github.com/AllayMC/BedrockData/tree/915f9fc8185af45955c1f8aa9d30abfe52d99384), `1.26.60.6/block_states.json`, its newest until it dumps 1.26.70. Kore gives states it doesn't name what it says of another state of their block, and knows nothing of the blocks new in 1.26.70.
 - minecraft-data commit [`9001b1ea`](https://github.com/PrismarineJS/minecraft-data/tree/9001b1ead1b14b554b88978ff97bcfe7233a2b31), `data/bedrock/1.26.30/blocks.json` and `items.json`, its newest Bedrock block and item data before its 1.26.60 data renamed the enchantment categories Kore reads, and `data/bedrock/1.19.1/enchantments.json`, its newest Bedrock enchantments. Kore fills in the blocks added since from older ones of their family, gives items added since a stack of 64, and adds the enchantments added since: Wind Burst, Density, Breach and Lunge.
 
 ## Updating
