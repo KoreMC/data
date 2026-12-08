@@ -2,7 +2,7 @@
 
 The game's own item, block state and biome definitions, creative inventory and recipes, which clients expect Kore to agree with. Kore reads these files on start from `data/` in its working directory, so check this repository out there.
 
-The files are copied unmodified from four projects:
+The files are copied unmodified from four projects, but for `voxel_shapes.json`, which Kore's tools write from Mojang's own samples:
 
 - [CloudburstMC/Data](https://github.com/CloudburstMC/Data), whose files are covered by its Apache 2.0 license, included here as [LICENSE-CloudburstMC](LICENSE-CloudburstMC);
 - PrismarineJS's [minecraft-data](https://github.com/PrismarineJS/minecraft-data), whose `blocks.json`, `items.json` and `enchantments.json` are covered by the MIT license its README declares;
@@ -25,11 +25,13 @@ The rest of this repository is under its own [MIT license](LICENSE).
 | `recipes.json` | Every recipe: crafting, smelting, stonecutting, smithing, and brewing's potion and container mixes |
 | `item_tags.json` | From BedrockData: the items each item tag takes in, which recipes name ingredients by |
 | `block_states.json` | From AllayMC: every block state by network ID, with the colour it shows on maps, how biomes tint that, how much light it stops, and its shapes |
+| `voxel_shapes.json` | Written by Kore's `voxelShapes` tool from the shapes in Mojang's bedrock-samples: each collision shape blocks name, as its boxes in sixteenths of a block |
 
 **Sources:**
 - CloudburstMC/Data commit [`dd2130a5`](https://github.com/CloudburstMC/Data/tree/dd2130a5f71c598cd6ce59e15bf4af29fdfe5be0), for 1.26.70 (protocol `2259`).
 - BedrockData commit [`bdb44a48`](https://github.com/pmmp/BedrockData/tree/bdb44a48), its newest, for 1.26.30. Items with components name their own tags, and Kore gives newer items the tags of older ones of their family.
 - AllayMC's BedrockData commit [`915f9fc8`](https://github.com/AllayMC/BedrockData/tree/915f9fc8185af45955c1f8aa9d30abfe52d99384), `1.26.60.6/block_states.json`, its newest until it dumps 1.26.70. Kore gives states it doesn't name what it says of another state of their block, and knows nothing of the blocks new in 1.26.70.
+- Mojang's [bedrock-samples](https://github.com/Mojang/bedrock-samples) tag `v1.26.70.26-preview`, `behavior_pack/shapes`, which `voxel_shapes.json` keeps only the boxes of, written with `gradlew voxelShapes --args="v1.26.70.26-preview --write"` in Kore.
 - minecraft-data commit [`9001b1ea`](https://github.com/PrismarineJS/minecraft-data/tree/9001b1ead1b14b554b88978ff97bcfe7233a2b31), `data/bedrock/1.26.30/blocks.json` and `items.json`, its newest Bedrock block and item data before its 1.26.60 data renamed the enchantment categories Kore reads, and `data/bedrock/1.19.1/enchantments.json`, its newest Bedrock enchantments. Kore fills in the blocks added since from older ones of their family, gives items added since a stack of 64, and adds the enchantments added since: Wind Burst, Density, Breach and Lunge.
 
 ## Updating
@@ -37,5 +39,5 @@ The rest of this repository is under its own [MIT license](LICENSE).
 The data must match the client release Kore speaks, so it moves with `protocol` and `version` in Kore's `ServerConfig`:
 
 1. Find the CloudburstMC/Data commit for the new release, minecraft-data's newest Bedrock block, item and enchantment data, BedrockData's newest item tags, and AllayMC's block states for the release.
-2. Copy these files from them, unchanged, and update the commits above.
+2. Copy these files from them, unchanged, and update the commits above. Rebuild `voxel_shapes.json` with Kore's `voxelShapes` tool at the release's bedrock-samples tag.
 3. Run Kore's tests with the new data in `data/`. `BlockStatesTest` hashes every block state and compares it with the network ID the game itself gave that state, so it catches the palette and Kore's hashing drifting apart.
